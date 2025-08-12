@@ -1,4 +1,6 @@
 Projeto de Criptografia e Autenticação de Mensagens
+
+
 Este projeto demonstra um sistema de comunicação seguro entre um cliente e um servidor, utilizando múltiplas técnicas de criptografia e autenticação. O principal objetivo foi implementar um protocolo que garanta a confidencialidade, integridade e autenticidade das mensagens trocadas.
 
 Tecnologias e Criptografias Utilizadas
