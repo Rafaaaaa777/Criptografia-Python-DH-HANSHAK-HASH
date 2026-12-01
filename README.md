@@ -1,17 +1,68 @@
-Projeto de Criptografia e Autenticação de Mensagens
+# Comunicação Segura entre Cliente e Servidor — Python
 
+Projeto acadêmico que demonstra uma troca de mensagens entre cliente e servidor utilizando mecanismos de estabelecimento de chave, autenticação, criptografia simétrica e verificação de integridade.
 
-Este projeto demonstra um sistema de comunicação seguro entre um cliente e um servidor, utilizando múltiplas técnicas de criptografia e autenticação. O principal objetivo foi implementar um protocolo que garanta a confidencialidade, integridade e autenticidade das mensagens trocadas.
+## Objetivos
 
-Tecnologias e Criptografias Utilizadas
-O projeto utiliza a biblioteca de criptografia cryptography de Python, que é reconhecida por sua segurança e robustez. As principais tecnologias de criptografia e autenticação empregadas são:
+Explorar, em um exemplo prático, como diferentes primitivas criptográficas podem trabalhar em conjunto para oferecer:
 
-Diffie-Hellman (DH): Protocolo usado para estabelecer um segredo compartilhado (uma chave secreta) entre o cliente e o servidor, mesmo que a comunicação inicial não seja segura. Isso permite que ambos derivem uma mesma chave simétrica sem nunca a trocarem diretamente.
+- **Confidencialidade:** proteger o conteúdo das mensagens.
+- **Integridade:** permitir a identificação de alterações nos dados transmitidos.
+- **Autenticidade:** verificar a identidade associada às chaves públicas utilizadas na comunicação.
 
-ECDSA (Elliptic Curve Digital Signature Algorithm): Usado para autenticação. Tanto o cliente quanto o servidor assinam suas chaves públicas DH com suas chaves privadas ECDSA. A verificação dessas assinaturas, feita com as chaves públicas ECDSA obtidas do GitHub, garante que eles estão se comunicando com a entidade correta (por exemplo, "MarlonDeam" ou "clklucas").
+## Tecnologias e conceitos
 
-AES (Advanced Encryption Standard): Um algoritmo de criptografia simétrica. A chave compartilhada gerada pelo DH é usada para derivar uma chave AES, que então criptografa a mensagem real, garantindo a confidencialidade dos dados.
+| Tecnologia | Papel no projeto |
+| --- | --- |
+| Diffie–Hellman (DH) | Estabelecimento de um segredo compartilhado entre cliente e servidor |
+| ECDSA | Assinatura e verificação das chaves públicas DH |
+| AES | Criptografia simétrica das mensagens |
+| HMAC | Verificação de integridade e autenticidade dos dados |
+| PBKDF2 | Derivação de material criptográfico a partir do segredo compartilhado |
+| Python `cryptography` | Biblioteca utilizada nas operações criptográficas |
 
-HMAC (Keyed-Hash Message Authentication Code): Utilizado para garantir a integridade da mensagem. Uma outra chave é derivada do segredo compartilhado para criar um código de autenticação. Isso permite ao receptor verificar se a mensagem não foi alterada durante o transporte.
+## Estrutura
 
-PBKDF2 (Password-Based Key Derivation Function 2): Uma função de derivação de chave que utiliza o segredo compartilhado e um "salt" aleatório para gerar chaves mais seguras e resistentes a ataques de força bruta, como as chaves para AES e HMAC.
+```text
+.
+├── cliente.py
+├── servidor.py
+└── README.md
+```
+
+- `cliente.py`: implementação do lado cliente.
+- `servidor.py`: implementação do lado servidor.
+
+## Como executar
+
+O projeto utiliza a biblioteca `cryptography`. Em um ambiente virtual Python, instale a dependência:
+
+```bash
+python -m pip install cryptography
+```
+
+Inicie o servidor em um terminal e execute o cliente em outro:
+
+```bash
+python servidor.py
+python cliente.py
+```
+
+A execução pode depender da configuração de endereços, chaves e conectividade definida nos arquivos do projeto.
+
+## Observações de segurança
+
+Este repositório tem finalidade educacional e não representa uma implementação criptográfica auditada ou pronta para proteger informações de produção. Em aplicações reais, utilize protocolos estabelecidos e bibliotecas mantidas, valide cuidadosamente a origem das chaves públicas e evite criar protocolos criptográficos próprios.
+
+## Aprendizados
+
+- Comunicação cliente-servidor em Python
+- Troca de chaves e criptografia híbrida
+- Assinaturas digitais
+- Derivação de chaves
+- Integridade de mensagens
+- Organização de aplicações em módulos
+
+## Autor
+
+Rafael Benjamin Aquino Silva
